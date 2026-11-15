@@ -15,7 +15,7 @@ class TreeCareResource extends JsonResource
             'health'       => $this->health,
             'progress'     => $this->progress,
             'status'       => $this->status,
-            'next_care_at' => $this->next_care_at?->toDateString(),
+            'next_care_at' => $this->next_care_at?->utc()->toIso8601ZuluString(),
         ];
     }
 }

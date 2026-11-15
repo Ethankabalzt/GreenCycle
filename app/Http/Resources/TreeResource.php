@@ -18,7 +18,7 @@ class TreeResource extends JsonResource
             'seed_type'     => new SeedTypeResource($this->whenLoaded('seedType')),
             'planted_at'    => $this->planted_at?->utc()->toIso8601ZuluString(),
             'last_cared_at' => $this->last_cared_at?->utc()->format('Y-m-d H:i:s'),
-            'next_care_at'  => $this->next_care_at?->utc()->toDateString(),
+            'next_care_at'  => $this->next_care_at?->utc()->toIso8601ZuluString(),
             'harvested_at'  => $this->harvested_at?->utc()->format('Y-m-d H:i:s'),
         ];
     }

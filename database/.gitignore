@@ -1,1 +1,3 @@
 *.sqlite*
+.phpunit.result.cache
+greencycle-jaret-ethan-s2.zip

@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+.phpunit.result.cache
+.env.testing
+greencycle-jaret-ethan-s2.zip
