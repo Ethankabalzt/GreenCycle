@@ -29,7 +29,7 @@ class TreeController extends Controller
     {
         $tree = $request->user()->trees()->create([
             'seed_type_id' => $request->validated('seed_type_id'),
-            'planted_at'   => now(),
+            'planted_at' => now(),
         ]);
 
         // Un resource de un modelo recién creado responde 201 automáticamente

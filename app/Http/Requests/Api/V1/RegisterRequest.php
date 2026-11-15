@@ -24,8 +24,8 @@ class RegisterRequest extends FormRequest
     {
         return [
             //
-            'name'     => ['required', 'string', 'max:100'],
-            'email'    => ['required', 'email', 'max:150', 'unique:users,email'],
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
@@ -33,8 +33,8 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.unique'       => 'Ese correo ya está registrado.',
-            'password.min'       => 'La contraseña debe tener al menos 8 caracteres.',
+            'email.unique' => 'Ese correo ya está registrado.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
             'password.confirmed' => 'La confirmación de contraseña no coincide.',
         ];
     }

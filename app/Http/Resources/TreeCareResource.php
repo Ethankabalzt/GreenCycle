@@ -10,11 +10,11 @@ class TreeCareResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'           => $this->id,
-            'level'        => $this->level,
-            'health'       => $this->health,
-            'progress'     => $this->progress,
-            'status'       => $this->status,
+            'id' => $this->id,
+            'level' => $this->level,
+            'health' => $this->health,
+            'progress' => $this->progress,
+            'status' => $this->status,
             'next_care_at' => $this->next_care_at?->utc()->toIso8601ZuluString(),
         ];
     }

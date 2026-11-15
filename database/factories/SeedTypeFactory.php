@@ -19,10 +19,10 @@ class SeedTypeFactory extends Factory
     {
         return [
             //
-        'name'           => fake()->unique()->word(),
-        'cares_by_level' => 5,
-        'harvest_coins'  => 100,
-        'description'    => fake()->sentence(),
+            'name' => fake()->unique()->word(),
+            'cares_by_level' => 5,
+            'harvest_coins' => 100,
+            'description' => fake()->sentence(),
         ];
     }
 }

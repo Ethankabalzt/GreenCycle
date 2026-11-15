@@ -2,12 +2,11 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
 use App\Models\Tree;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Tests\TestCase;
 
 class TreeCareTest extends TestCase
 {
@@ -20,11 +19,15 @@ class TreeCareTest extends TestCase
         $tree = Tree::factory()->for($user)->create();
         Sanctum::actingAs($user);
 
-        $this->postJson("/api/trees/{$tree->id}/care")
+        $response = $this->postJson("/api/trees/{$tree->id}/care")
             ->assertOk()
             ->assertJsonPath('tree.progress', 1)
             ->assertJsonPath('tree.health', 70);
 
+        $this->assertMatchesRegularExpression(
+            '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/',
+            $response->json('tree.next_care_at'),
+        );
         $this->assertNotNull($tree->fresh()->next_care_at);
         $this->assertDatabaseCount('cares', 1);
     }
@@ -68,7 +71,7 @@ class TreeCareTest extends TestCase
     {
         $user = User::factory()->create();
         $tree = Tree::factory()->for($user)->create([
-            'level'    => 9,
+            'level' => 9,
             'progress' => 4,
         ]);
         Sanctum::actingAs($user);

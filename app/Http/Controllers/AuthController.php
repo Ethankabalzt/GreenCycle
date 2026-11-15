@@ -18,8 +18,8 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Usuario registrado',
-            'user'    => new UserResource($user),
-            'token'   => $user->createToken('auth')->plainTextToken,
+            'user' => new UserResource($user),
+            'token' => $user->createToken('auth')->plainTextToken,
         ], 201);
     }
 
@@ -33,8 +33,8 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Sesión iniciada',
-            'user'    => new UserResource($user),
-            'token'   => $user->createToken('auth')->plainTextToken,
+            'user' => new UserResource($user),
+            'token' => $user->createToken('auth')->plainTextToken,
         ]);
     }
 

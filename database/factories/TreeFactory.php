@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\SeedType;
 use App\Models\Tree;
 use App\Models\User;
-use App\Models\SeedType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -21,14 +21,14 @@ class TreeFactory extends Factory
     {
         return [
             //
-        'user_id'      => User::factory(),
-        'seed_type_id' => SeedType::factory(),
-        'level'        => 0,
-        'health'       => 50,
-        'progress'     => 0,
-        'status'       => Tree::ACTIVE,
-        'planted_at'   => now(),
-        'next_care_at' => null,
+            'user_id' => User::factory(),
+            'seed_type_id' => SeedType::factory(),
+            'level' => 0,
+            'health' => 50,
+            'progress' => 0,
+            'status' => Tree::ACTIVE,
+            'planted_at' => now(),
+            'next_care_at' => null,
         ];
     }
 }

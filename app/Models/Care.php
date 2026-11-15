@@ -14,12 +14,13 @@ class Care extends Model
         'type',
         'cared_at',
     ];
+
     protected $casts = [
-        'cared_at' => 'datetime'
+        'cared_at' => 'datetime',
     ];
 
     public function tree(): BelongsTo
     {
-        return $this ->belongsTo(Tree::class);
+        return $this->belongsTo(Tree::class);
     }
 }
